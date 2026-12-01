@@ -4,6 +4,9 @@
 [![rank](https://make.fun/badge/token-radar-01/Chen-1023-gd/makefun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/Chen-1023-gd/makefun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
+The three badges above are live make.fun badges for this repository and this competition: the competition badge, the live rank badge, and the live reward badge.
+They are served by make.fun itself, so the rank and reward shown here update as the entry is graded and the leaderboard moves.
+
 Entry for the make.fun bounty
 [Build the best token launch radar](https://make.fun/bounty/token-radar-01)
 ($1,325 total: 1st $1,000, 2nd–5th $50 each, 6th–10th $25 each;
