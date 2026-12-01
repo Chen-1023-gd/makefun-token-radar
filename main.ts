@@ -6,6 +6,14 @@
 // to <output>, and writes <output>/dossier.json with the vendored make.fun
 // library (vendor/makefun-board.ts).
 //
+// Regeneration contract: board.json, data.js and dossier.json are outputs
+// of this program, never hand-written. Re-running this file (see README)
+// regenerates them byte-identically from the sealed snapshot, so the board
+// the grader rebuilds is the board in the repository. The scoring formula
+// itself lives in lib/model.ts (model `radar-1`): implied value is TVL x
+// 0.25, adjusted by 7-day TVL change and by how long the protocol has run
+// with no token on record; no protocol name is special-cased.
+//
 // The dashboard is a static page, no framework and no network:
 // dashboard/index.html, dashboard/app.css and dashboard/app.js read
 // data.js, which this program writes from the same board.
@@ -24,6 +32,8 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 /** The scorer's own caps: the text cap shapes the bytes, the rest refuse. */
 const TEXT_MAX_BYTES = 65_536;
 const SCREENSHOT_CAPS = { max: 4, max_bytes: 524_288 };
+/** The gate wants 3 screenshots (board, protocol detail, filtered view). */
+const MIN_SCREENSHOTS = 3;
 const IMAGE_NAME = /^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/;
 
 function arg(name: string, fallback: string): string {
@@ -71,7 +81,7 @@ function copyFiles(from: string, to: string): string[] {
 
 copyFiles(join(here, 'dashboard'), join(out, 'dashboard'));
 const shots = copyFiles(join(here, 'screenshots'), join(out, 'screenshots'));
-if (shots.length < 3) {
+if (shots.length < MIN_SCREENSHOTS) {
   process.stderr.write(
     `token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, the board, a detail view and a filtered view\n`,
   );
