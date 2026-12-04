@@ -10,9 +10,11 @@
 // of this program, never hand-written. Re-running this file (see README)
 // regenerates them byte-identically from the sealed snapshot, so the board
 // the grader rebuilds is the board in the repository. The scoring formula
-// itself lives in lib/model.ts (model `radar-1`): implied value is TVL x
-// 0.25, adjusted by 7-day TVL change and by how long the protocol has run
-// with no token on record; no protocol name is special-cased.
+// itself lives in lib/model.ts (model `radar-2`): every term is fitted on
+// the snapshot's own live-token protocols at build time — a peer multiple
+// per category, a fitted growth/age residual, and a token-odds logistic —
+// then tested held-out twice with a placebo control; no protocol name is
+// special-cased, and no value in the model is hand-picked.
 //
 // The dashboard is a static page, no framework and no network:
 // dashboard/index.html, dashboard/app.css and dashboard/app.js read
